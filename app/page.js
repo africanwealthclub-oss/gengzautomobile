@@ -10,33 +10,57 @@ const featured = ["toyota-corolla", "toyota-rav4", "toyota-camry", "nissan-juke"
 export default function Home() {
   return (
     <Shell>
-      {/* Hero */}
-      <section className="hero">
+      {/* Hero — full-bleed background photo, maker style */}
+      <section className="hero-bg">
+        <img className="hero-bg-img" src="/img/hero.jpg" alt="Red SUV driving on an open road (sample photo)" />
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="wrap hero-content">
+          <div className="hero-badge">Gengz Automobile · Kumasi, Ghana</div>
+          <h1>Good Cars.<br /><span>Affordable Prices.</span></h1>
+          <p className="lead">
+            Quality used cars on our Kumasi lot — Toyota, Nissan, Hyundai, Kia,
+            Renault and more. See the car, inspect it, test drive it, then decide.
+          </p>
+          <div className="hero-ctas">
+            <Link className="btn btn-red" href="/cars">Browse Cars in Stock</Link>
+            <a className="btn btn-ghostlight" href={waLink("Hello Gengz Automobile, I want to enquire about a car.")} target="_blank" rel="noreferrer">
+              WhatsApp {PHONE_DISPLAY}
+            </a>
+          </div>
+          <div className="hero-trust">
+            <span>Inspect in person</span>
+            <span>Cars for every budget</span>
+            <span>Price on enquiry</span>
+          </div>
+        </div>
+        <span className="sample-tag hero-sample">Sample photo</span>
+      </section>
+
+      {/* Quick search strip */}
+      <section className="hero-search">
         <div className="wrap">
-          <div>
-            <div className="eyebrow">Gengz Automobile · Kumasi</div>
-            <h1>Good cars with <span>affordable prices.</span></h1>
-            <p className="lead">
-              Looking for a reliable used car in Kumasi? Come to the Gengz Automobile lot —
-              Toyota, Nissan, Hyundai, Kia, Renault and more. See the car, inspect it,
-              test drive it, then decide.
-            </p>
-            <div className="hero-ctas">
-              <Link className="btn btn-red" href="/cars">Browse Cars in Stock</Link>
-              <a className="btn btn-wa" href={waLink("Hello Gengz Automobile, I want to enquire about a car.")} target="_blank" rel="noreferrer">
-                WhatsApp {PHONE_DISPLAY}
-              </a>
-            </div>
-            <div className="hero-points">
-              <div><b>Kumasi lot</b><span>Come and inspect in person</span></div>
-              <div><b>Affordable stock</b><span>Cars for every budget</span></div>
-              <div><b>Price on enquiry</b><span>Ask us, we reply fast</span></div>
-            </div>
-          </div>
-          <div className="hero-photo">
-            <img src="/img/lot.jpg" alt="Cars lined up on a car lot (sample photo)" />
-            <span className="sample-tag">Sample photo</span>
-          </div>
+          <form className="search-card" action="/cars" method="get">
+            <div className="sc-title">Find your car</div>
+            <label>
+              <span>Brand</span>
+              <select name="brand" defaultValue="All">
+                <option value="All">All brands</option>
+                {["Toyota", "Nissan", "Hyundai", "Kia", "Renault", "Range Rover"].map((b) => (
+                  <option key={b} value={b}>{b}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Body type</span>
+              <select name="body" defaultValue="All">
+                <option value="All">All body types</option>
+                {["Sedan", "SUV", "Hatchback", "Minivan"].map((b) => (
+                  <option key={b} value={b}>{b}</option>
+                ))}
+              </select>
+            </label>
+            <button className="btn btn-red" type="submit">Search Stock</button>
+          </form>
         </div>
       </section>
 
